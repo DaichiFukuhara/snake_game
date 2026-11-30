@@ -1,5 +1,6 @@
 /**
  * Google Snake — Statueモードの壁の破壊処理（読解用）
+ * 壁の作成・リンゴの配置制限も含む全体版は statue-walls.readable.js を参照。
  *
  * 取得日: 2026-12-01（日本時間）
  * 取得元: https://www.google.com/fbx?fbx=snake_arcade&hl=en
