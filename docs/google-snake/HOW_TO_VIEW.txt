@@ -1,0 +1,75 @@
+Google Snakeのコードを見る方法（Chrome / Mac）
+確認日: 2026-12-01
+
+保存したファイル
+----------------
+statue-walls.explained.js
+  石像のひび割れ・破壊を、読みやすい変数名と日本語コメントで説明したコード。
+  Googleの元の変数名とは異なる。単独のゲームとして実行するファイルではない。
+
+statue-walls.original.js
+  Googleの配信JavaScriptから、石像の作成・破壊・配置制限の関数群を抽出し、
+  改行・インデントを整えたもの。関数名とプロパティ名を維持している。
+  Googleの共通処理やゲーム本体への参照があるため、単独実行用ではない。
+
+Chromeで元コードを開く
+---------------------
+1. Google公式のゲームを開く。
+   https://www.google.com/fbx?fbx=snake_arcade&hl=en
+
+2. ゲーム画面が表示されたら、Option + Command + I で開発者ツールを開く。
+   Windowsなら Ctrl + Shift + I または F12。
+   ここで使うのはページの「開発者ツール」。拡張機能の開発者モードは不要。
+
+3. 開発者ツールにフォーカスした状態で Option + Command + F を押す。
+   Windowsなら Ctrl + Shift + F。
+   読み込まれたファイル全体を検索するSearchパネルが開く。
+
+4. statues_audio と入力してEnter。
+   石像用の音声素材名を目印に、ゲームのJavaScriptを探せる。
+   検索結果をクリックすると Sources（ソース）で該当ファイルが開く。
+   見つからない場合は、開発者ツールを開いたままページを再読み込みし、
+   ゲーム画面が表示されてから検索し直す。
+
+5. コードが1行に詰まっていたら、エディター下部の {}（Pretty print）を押す。
+   自動整形されている場合、この操作は不要。
+   整形で改行・字下げは付くが、短縮された変数名が元の名前に戻るわけではない。
+
+6. Command + F で現在のファイル内を検索する（Windowsは Ctrl + F）。
+   今回取得した版の目印:
+     KWG       既存のひび割れ石像を削除し、新たにひび割れるかを抽選する。
+     JWG       石像を1マス削除し、破片の演出を追加する。
+     QWG       体の位置に石像を追加し、リンゴの出現禁止領域を計算する。
+     HZb       体の位置番号から始まり、1歩ごとに増えるカウンター。
+     cbb       ひび割れ済みの印。
+     Math.min(.4   ひび割れ確率の上限40%を計算する箇所（整形前）。
+     Math.min(0.4  整形の仕方によってはこちらで見つかる。
+
+   Googleの更新や配信される版の違いで、関数名・プロパティ名は変わり得る。
+   名前で見つからない場合は statues_audio を起点に周辺の処理を探す。
+
+実行中の値を確かめる
+-------------------
+7. KWGの最初の実行文の行番号をクリックして、ブレークポイントを置く。
+   Statueモードを選んでプレイし、リンゴを食べると、この処理で停止する。
+
+8. 停止した状態でScope（スコープ）を開き、aを展開する。
+   この版では a.Xc.ef.length がヘビの長さ、a.oa が石像のMap。
+   a.ka.oa.width / height が盤面の横幅・縦幅。
+   石像のOP.cbbがひび割れ状態、OP.HZbがカウンター。
+
+9. Step overで1処理ずつ進めるか、Resume（F8）でゲームを再開する。
+   確認が終わったら行番号をもう一度クリックし、ブレークポイントを外す。
+
+出典
+----
+ゲーム:
+https://www.google.com/fbx?fbx=snake_arcade&hl=en
+Chromeのキーボード操作:
+https://developer.chrome.com/docs/devtools/shortcuts
+全ファイルの検索:
+https://developer.chrome.com/docs/devtools/search
+Sourcesの使い方:
+https://developer.chrome.com/docs/devtools/sources
+停止・ステップ実行・Scopeの確認:
+https://developer.chrome.com/docs/devtools/javascript/reference
